@@ -1,4 +1,4 @@
-require:
+plugins:
   - rubocop-rspec
   - rubocop-rails
   - rubocop-performance
@@ -14,7 +14,7 @@ AllCops:
     - 'app/controllers/preview_controller.rb'
   DisplayCopNames: true
   DisabledByDefault: true
-  TargetRubyVersion: 3.3
+  TargetRubyVersion: 3.4
 
 ####################### BUNDLER/GEMSPEC ###############################
 Bundler/OrderedGems:
@@ -671,9 +671,6 @@ RSpec/ExpectInHook:
   Enabled: false
 
 RSpec/ExpectOutput:
-  Enabled: true
-
-RSpec/FactoryBot:
   Enabled: true
 
 RSpec/HookArgument:

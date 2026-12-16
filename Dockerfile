@@ -1,9 +1,9 @@
-FROM ruby:3.3.14
+FROM ruby:3.4.13
 
 MAINTAINER bbarber@bpl.org
 
 ENV LANG=C.UTF-8 \
-    BUNDLER_VERSION=4.0.24
+    BUNDLER_VERSION=4.0.25
 
 RUN apt-get update -qq \
   && apt-get install -y build-essential apt-utils postgresql-client libpq-dev
