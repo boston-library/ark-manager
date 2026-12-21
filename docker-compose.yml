@@ -24,12 +24,12 @@ services:
       - cache
   pg_db:
     restart: unless-stopped
-    mem_reservation: 32m
     container_name: ark_manager_db
-    image: postgres:12
+    image: pgautoupgrade/pgautoupgrade:15-bookworm
     environment:
       - POSTGRES_PASSWORD=postgres
       - POSTGRES_USER=postgres
+      - PGAUTO_REINDEX=yes
     volumes:
       - postgres-data:/var/lib/postgresql/data
   cache:

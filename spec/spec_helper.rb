@@ -21,10 +21,10 @@ Coveralls.wear!('rails')
 
 SimpleCov.formatter = Coveralls::SimpleCov::Formatter
 SimpleCov.start do
-  add_filter '/spec/'
-  add_filter '/lib/scripts.rb.ignore'
-  add_filter '/app/controllers/preview_controller.rb'
-  add_filter '/app/models/application_record.rb'
+  skip '/spec/'
+  skip '/lib/scripts.rb.ignore'
+  skip '/app/controllers/preview_controller.rb'
+  skip '/app/models/application_record.rb'
 end
 # See http://rubydoc.info/gems/rspec-core/RSpec/Core/Configuration
 RSpec.configure do |config|

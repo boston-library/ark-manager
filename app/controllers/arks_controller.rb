@@ -5,7 +5,7 @@ class ArksController < ApplicationController
   before_action :check_for_existing_ark, only: [:create]
 
   def show
-    redirect_to @ark.redirect_url and return if redirect_for_object?
+    redirect_to @ark.redirect_url, allow_other_host: true and return if redirect_for_object?
 
     # Renders JSON if !redirect_for_object
     fresh_when last_modified: @ark.updated_at.utc, strong_etag: @ark
@@ -48,23 +48,23 @@ class ArksController < ApplicationController
   end
 
   def iiif_manifest
-    redirect_to "#{@ark.redirect_url}/manifest"
+    redirect_to "#{@ark.redirect_url}/manifest", allow_other_host: true
   end
 
   def iiif_canvas
     @canvas_object = Ark.select(:created_at, :namespace_ark, :noid, :pid, :url_base, :deleted).object_in_view(params[:namespace], params[:canvas_object_id]).first!
 
-    redirect_to "#{@ark.redirect_url}/canvas/#{@canvas_object.pid}"
+    redirect_to "#{@ark.redirect_url}/canvas/#{@canvas_object.pid}", allow_other_host: true
   end
 
   def iiif_annotation
     @annotation_object = Ark.select(:created_at, :namespace_ark, :noid, :pid, :url_base, :deleted).object_in_view(params[:namespace], params[:annotation_object_id]).first!
 
-    redirect_to "#{@ark.redirect_url}/annotation/#{@annotation_object.pid}"
+    redirect_to "#{@ark.redirect_url}/annotation/#{@annotation_object.pid}", allow_other_host: true
   end
 
   def iiif_collection
-    redirect_to "#{@ark.redirect_url}/iiif_collection"
+    redirect_to "#{@ark.redirect_url}/iiif_collection", allow_other_host: true
   end
 
   def iiif_search
@@ -72,7 +72,7 @@ class ArksController < ApplicationController
 
     search_redirect_url = iiif_query_params.blank? ? "#{@ark.redirect_url}/iiif_search" : "#{@ark.redirect_url}/iiif_search?#{iiif_query_params}"
 
-    redirect_to search_redirect_url
+    redirect_to search_redirect_url, allow_other_host: true
   end
 
   private
