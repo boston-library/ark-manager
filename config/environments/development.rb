@@ -9,7 +9,6 @@ Rails.application.configure do
   # In the development environment your application's code is reloaded any time
   # every request. This slows down response time but is perfect for development
   # it changes. This slows down response time but is perfect for development
-  config.cache_classes = false
   config.enable_reloading = true
   # Do not eager load code on boot.
   config.eager_load = false

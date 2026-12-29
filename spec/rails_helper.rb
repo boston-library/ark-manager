@@ -44,7 +44,7 @@ RSpec.configure do |config|
     DatabaseCleaner.strategy = :transaction
     DatabaseCleaner.clean_with(:truncation)
     DatabaseCleaner.cleaning do
-      FactoryBot.lint
+      FactoryBot.lint(verbose: true)
     end
   end
 

@@ -38,7 +38,7 @@ class Ark < ApplicationRecord
 
   scope :minter_exists_scope, -> { unscoped.select(:noid).order(noid: :desc) }
 
-  scope :noid_cache_scope, -> {  unscoped.select('DISTINCT ON (noid) noid, id, updated_at') }
+  scope :noid_cache_scope, -> { unscoped.select('DISTINCT ON (noid) noid, id, updated_at') }
 
   # NOTE: Need to add this to the callback list due to firendly id also using a before validation
   before_validation :set_noid, on: :create, prepend: true
@@ -54,19 +54,6 @@ class Ark < ApplicationRecord
   validates :local_original_identifier, uniqueness: { scope: [:local_original_identifier_type, :model_type, :parent_pid] }, if: proc { |a| a.parent_pid.present? }
   validates :noid, presence: true, uniqueness: { case_sensitive: false }
   validates :url_base, presence: true, format: { with: URI.regexp(['http', 'https']) }
-
-  # NOTE: Decided to keep this but renamed the method. Maybe useful for debugging/ future
-  def self.noid_cache
-    current_noids = []
-    Rails.cache.fetch([noid_cache_scope, 'current_noids'], expires_in: 12.hours, race_condition_ttl: 10.seconds, skip_nil: true) do
-      noid_cache_scope.in_batches(of: 100_000) do |noid_batch|
-        Rails.cache.fetch([noid_batch, 'noids'], expires_in: 8.hours, race_condition_ttl: 10.seconds, skip_nil: true, force: true) do
-          current_noids += noid_batch.pluck(:noid)
-        end
-      end
-    end
-    current_noids
-  end
 
   def self.identifier_in_use?(noid)
     Rails.cache.fetch([noid, 'identifier_in_use'], expires_in: 2.days, race_condition_ttl: 10.seconds, skip_nil: true) do

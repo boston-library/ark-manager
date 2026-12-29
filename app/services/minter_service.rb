@@ -8,11 +8,9 @@ class MinterService < ApplicationService
   end
 
   def call
-    begin
-      return @minter.mint
-    rescue StandardError => e
-      errors.add(:base, e.message)
-    end
+    @minter.mint
+  rescue StandardError => e
+    errors.add(:base, e.message)
     nil
   end
 end
