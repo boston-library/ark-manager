@@ -2,7 +2,7 @@
 
 module ResponseHelper
   def json_response
-    Oj.load(response.body)
+    JSON.parse(response.body)
   rescue StandardError
     {}
   end

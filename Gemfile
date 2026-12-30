@@ -10,16 +10,15 @@ gem 'bootsnap', '>= 1.1.0', require: false
 gem 'connection_pool'
 gem 'csv'
 gem 'down', '~> 6.1'
-gem 'faraday', '~> 2.15'
+gem 'faraday', '~> 2.16'
 gem 'faraday-net_http_persistent', '~> 2.3'
 gem 'friendly_id', '~> 5.7'
 gem 'jbuilder', '~> 2.15'
 gem 'net-http-persistent', '>= 4.0'
 gem 'noid-rails', '~> 3.3'
-gem 'oj', '~> 3.17'
 gem 'pg', '>= 0.18', '< 2.0'
 # Use postgresql as the database for Active Record
-gem 'puma', '~> 8.1'
+gem 'puma', '~> 8.1.5'
 # Use Puma as the app server
 gem 'rack-cors'
 # Use Rack CORS for handling Cross-Origin Resource Sharing (CORS), making cross-origin AJAX possible
@@ -48,14 +47,17 @@ group :development, :test do
 end
 
 group :development do
-  gem 'listen', '~> 3.10'
+  gem 'listen'
+  # Use console on exceptions pages [https://github.com/rails/web-console]
+  gem 'web-console'
 end
 
 group :test do
   gem 'coveralls_reborn', require: false
-  gem 'database_cleaner-active_record', '~> 2.2'
-  gem 'rails-controller-testing', '~> 1.0'
+  gem 'database_cleaner-active_record', '>= 2.2'
+  gem 'rails-controller-testing'
   gem 'shoulda-matchers', '~> 8.0'
+  gem 'simplecov', require: false
   gem 'vcr', '~> 6.4'
   gem 'webmock', '~> 4.4'
 end

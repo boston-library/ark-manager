@@ -33,7 +33,7 @@ before_fork do
   ActiveRecord::Base.connection_pool.disconnect! if defined?(ActiveRecord)
 end
 
-if %w(staging production).member?(rails_env)
+if %w[staging production].member?(rails_env)
   bind "unix://#{app_dir}/tmp/sockets/ark_manager_puma.sock"
   stdout_redirect("#{app_dir}/log/puma.stdout.log", "#{app_dir}/log/puma.stderr.log", true)
   pidfile "#{app_dir}/tmp/pids/ark_manager_server.pid"

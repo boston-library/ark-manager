@@ -12,6 +12,27 @@ abort('The Rails environment is running in production mode!') if Rails.env.produ
 require 'rspec/rails'
 require 'database_cleaner/active_record'
 require 'factory_bot_rails'
+
+Shoulda::Matchers.configure do |config|
+  config.integrate do |with|
+    with.test_framework :rspec
+    with.library :rails
+  end
+end
+
+require 'simplecov'
+require 'coveralls'
+
+Coveralls.wear!('rails')
+
+SimpleCov.formatter = Coveralls::SimpleCov::Formatter
+SimpleCov.start do
+  skip '/spec/'
+  skip '/lib/scripts.rb.ignore'
+  skip '/app/controllers/preview_controller.rb'
+  skip '/app/models/application_record.rb'
+end
+
 require 'vcr'
 
 VCR.configure do |c|

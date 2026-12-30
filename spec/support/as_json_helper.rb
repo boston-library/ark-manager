@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module AsJsonHelper
-  DATE_FIELDS = %w(created_at updated_at).freeze
+  DATE_FIELDS = %w[created_at updated_at].freeze
 
   def ark_as_json(ark)
     ark_json = ark.as_json(root: true, except: [:deleted, :noid])

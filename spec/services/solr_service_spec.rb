@@ -62,7 +62,7 @@ RSpec.describe SolrService, type: :service do
 
     around(:each) { |spec| VCR.use_cassette("services/solr/#{valid_ark_id}", serialize_with: :json, &spec) }
 
-    let(:expected_solr_doc_keys) { %w(id exemplary_image_key_base_ss) }
+    let(:expected_solr_doc_keys) { %w[id exemplary_image_key_base_ss] }
 
     it { is_expected.to be_success.and be_successful }
     it { is_expected.not_to be_failure }

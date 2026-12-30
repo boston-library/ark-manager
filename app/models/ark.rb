@@ -40,7 +40,7 @@ class Ark < ApplicationRecord
 
   scope :noid_cache_scope, -> { unscoped.select('DISTINCT ON (noid) noid, id, updated_at') }
 
-  # NOTE: Need to add this to the callback list due to firendly id also using a before validation
+  # NOTE: Need to add this to the callback list due to friendly id also using a before validation
   before_validation :set_noid, on: :create, prepend: true
 
   validates :namespace_ark,
@@ -62,7 +62,7 @@ class Ark < ApplicationRecord
   end
 
   def to_s
-    Oj.dump(as_json, indent: 2)
+    JSON.pretty_generate(as_json)
   end
 
   # NOTE:  method needed for friendly id

@@ -14,18 +14,6 @@
 # the additional setup, and require it from the spec files that actually need
 # it.
 
-require 'simplecov'
-require 'coveralls'
-
-Coveralls.wear!('rails')
-
-SimpleCov.formatter = Coveralls::SimpleCov::Formatter
-SimpleCov.start do
-  skip '/spec/'
-  skip '/lib/scripts.rb.ignore'
-  skip '/app/controllers/preview_controller.rb'
-  skip '/app/models/application_record.rb'
-end
 # See http://rubydoc.info/gems/rspec-core/RSpec/Core/Configuration
 RSpec.configure do |config|
   # rspec-expectations config goes here. You can use an alternate

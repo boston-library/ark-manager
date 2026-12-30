@@ -27,7 +27,7 @@ class ApplicationController < ActionController::API
   rescue_from StandardError, with: :handle_error
 
   def app_info
-    render json: Oj.dump(APP_INFO), status: :ok
+    render json: APP_INFO, status: :ok
   end
 
   def route_not_found
@@ -59,7 +59,7 @@ class ApplicationController < ActionController::API
     head status and return if !request.format.json?
 
     response_body = build_error_response(status.to_s.humanize, e&.message, status, request.env['PATH_INFO'])
-    render json: Oj.dump(response_body), status: status
+    render json: response_body, status: status
   end
 
   # def authenticate!

@@ -376,11 +376,11 @@ Style/NumericLiterals:
 Style/PercentLiteralDelimiters:
   Enabled: true
   PreferredDelimiters:
-    default: ()
-    '%i': ()
-    '%I': ()
-    '%w': ()
-    '%W': ()
+    default: '[]'
+    '%i': '()'
+    '%I': '()'
+    '%w': '[]'
+    '%W': '()'
 
 Style/Proc:
   Enabled: true

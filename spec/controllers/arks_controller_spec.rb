@@ -227,7 +227,7 @@ RSpec.describe ArksController, type: :controller do
     let!(:institution_ark) { create(:ark, :institution_ark) }
     let!(:collection_ark) { create(:ark, :collection_ark, parent_pid: institution_ark.pid) }
     let!(:object_ark) { create(:ark, :object_ark, parent_pid: collection_ark.pid) }
-    let!(:input_fields) { %w(namespace_id namespace_ark parent_pid local_original_identifier local_original_identifier_type model_type url_base) }
+    let!(:input_fields) { %w[namespace_id namespace_ark parent_pid local_original_identifier local_original_identifier_type model_type url_base] }
 
     let(:deleted_object_ark) { create(:ark, :object_ark, parent_pid: collection_ark.pid, deleted: true) }
     let(:valid_ark_attributes) { FactoryBot.attributes_for(:ark, :object_ark, parent_pid: collection_ark.pid) }

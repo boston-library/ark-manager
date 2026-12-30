@@ -77,7 +77,7 @@ class PreviewController < ApplicationController
   private
 
   def send_icon(filename)
-    expires_in 1.month, public: true, 's-maxage': 1.month, 'no-transform': true
+    expires_in 1.year
 
     send_file DEFAULT_ICON_FILEPATH,
               :filename => "#{filename}.png",
@@ -86,7 +86,7 @@ class PreviewController < ApplicationController
   end
 
   def send_image(filename, file_path)
-    expires_in 2.weeks, public: true, 's-maxage': 2.weeks, 'no-transform': true
+    expires_in 1.hour
 
     send_file file_path,
               :filename => "#{filename}.jpg",
